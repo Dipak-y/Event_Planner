@@ -1,63 +1,23 @@
-{% load static %}
+﻿{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>KTM Event Manager — Weddings, Celebrations & Corporate Events in Kathmandu</title>
+<title>KTM Event Manager  Weddings, Celebrations & Corporate Events in Kathmandu</title>
 <meta name="description" content="KTM Event Manager: thoughtfully planned weddings, celebrations and corporate events in Kathmandu. Rooted in tradition, designed for today." />
-<meta property="og:title" content="KTM Event Manager — Weddings, Celebrations & Corporate Events" />
+<meta property="og:title" content="KTM Event Manager  Weddings, Celebrations & Corporate Events" />
 <meta property="og:description" content="From the first idea to the final detail, KTM Event Manager brings your celebration together in Kathmandu." />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="{% static 'style.css' %}?v=3" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="{% static 'style.css' %}?v=74" />
 </head>
 
 <body>
-
-<!-- BOOKING MODAL -->
-<div class="modal" id="bookingModal" aria-hidden="true">
-  <div class="modal__panel">
-    <button class="modal__close" id="bookingClose" aria-label="Close">×</button>
-    <p class="eyebrow">Book Event</p>
-    <h3 class="modal__title">Reserve Your Date</h3>
-    <form method="post" action="{% url 'BookingForm' %}" class="form" id="bookingForm" novalidate>
-      {% csrf_token %}
-      <div class="field field--full">
-        <input type="text" name="name" id="bookName" required placeholder=" ">
-        <label for="bookName">Full name</label>
-      </div>
-      <div class="field field--full">
-        <input type="tel" name="contact_number" id="bookContact" required placeholder=" ">
-        <label for="bookContact">Contact number</label>
-      </div>
-      <div class="field field--select field--full">
-        <select name="event_types" id="bookEventType" required>
-          <option value="" disabled selected></option>
-          <option value="Wedding">Wedding</option>
-          <option value="Engagement">Engagement</option>
-          <option value="Reception Party">Reception Party</option>
-          <option value="Anniversary">Anniversary</option>
-          <option value="Birthday Celebration">Birthday Celebration</option>
-          <option value="Baby Shower">Baby Shower</option>
-          <option value="Themed Parties">Themed Parties</option>
-          <option value="Other">Other</option>
-        </select>
-        <label for="bookEventType">Event type</label>
-      </div>
-      <div class="field field--date field--full">
-        <input type="date" name="event_date" id="bookDate" required>
-        <label for="bookDate">Preferred date</label>
-      </div>
-      <button type="submit" class="btn btn--gold btn--full">Confirm Booking</button>
-      <p class="form__note" id="bookingNote" role="status"></p>
-    </form>
-  </div>
-</div>
 
 <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 {% if messages %}
@@ -77,9 +37,7 @@
     </button>
     <a class="nav__logo" href="#home">
       <img alt="KTM Event Planner Logo" class="nav__logo-mark" id="navLogo"
-     src="{% static 'ktm/1.png' %}"
-     data-ondark="{% static 'ktm/KTM_logo_.png' %}"
-     data-ongold="{% static 'ktm/KTM_logo_trim.png' %}">
+     src="{% static 'ktm/KTM_logo_trim.png' %}">
       <!-- <span class="nav__logo-text"><em>Kathmandu</em>Event Planner</span> -->
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Main">
@@ -88,9 +46,9 @@
       <a href="#services" class="nav__link">Service</a>
       <a href="#about" class="nav__link">About</a>
       <a href="#contact" class="nav__link">Contact</a>
-      <a href="#bookingModal" class="nav__cta nav__cta--menu" id="navBookBtnMenu">Book Event</a>
+      <a href="#enquiryForm" class="nav__cta nav__cta--menu" id="navBookBtnMenu">Book Event</a>
     </nav>
-    <a href="#bookingModal" class="nav__cta" id="navBookBtn">Book Event</a>
+    <a href="#enquiryForm" class="nav__cta" id="navBookBtn">Book Event</a>
   </div>
   <div class="nav__progress" id="progress"></div>
 </header>
@@ -98,300 +56,64 @@
 <main>
   <!-- HERO -->
   <section class="hero" id="home">
-    <div class="hero__media">
-      <img src="{% static 'ktm/7.webp' %}" alt="Awards ceremony stage and audience seating" width="1920" height="1080" />
+    <div class="hero__media" id="heroSlides" aria-hidden="true">
+      <img class="hero__slide is-active" src="{% static 'ktm/1.webp' %}" alt="" width="1920" height="1080" />
+      <img class="hero__slide" src="{% static 'ktm/7.webp' %}" alt="" width="1920" height="1080" />
+      <img class="hero__slide" src="{% static 'ktm/IMG_9803.webp' %}" alt="" width="1920" height="1080" />
+      <img class="hero__slide" src="{% static 'ktm/IMG_8577.webp' %}" alt="" width="1920" height="1080" />
       <div class="hero__veil"></div>
     </div>
     <div class="hero__content">
-      <p class="eyebrow reveal">Events · Experiences · Memories</p>
+      <p class="eyebrow reveal">Kathmandu wedding &middot; thoughtfully made</p>
       <h1 class="hero__title">
-        <span class="line"><span>Every Celebration </span></span>
-        <span class="line"><span><em>Deserves Its Own Story</em></span></span>
+        <span class="line"><span>Your Love Story</span></span>
+        <span class="line"><span><em>Starts Here</em></span></span>
       </h1>
-      <p class="hero__sub reveal">From the first idea to the final detail, we bring your vision together into an experience that feels personal, effortless, and unforgettable.</p>
+      <p class="hero__sub reveal">A celebration that feels like you, with every tradition, flower, and little detail thoughtfully in place.</p>
       <div class="hero__actions reveal">
-        <a href="#gallery" class="btn btn--gold" style="font-weight: bold;">Explore Gallery</a>
-        <a href="#services" class="btn btn--ghost" style="font-weight: bold;">Our Services</a>
+        <a href="#enquiryForm" class="btn btn--gold" style="font-weight: bold;">Plan Your Wedding</a>
+        <a href="#gallery" class="btn btn--ghost" style="font-weight: bold;">View Our Work</a>
       </div>
-      <!-- <div class="hero__stats reveal"> -->
-        <!-- <div><strong data-count="240">0</strong><span>Events planned</span></div>
-        <div><strong data-count="38">0</strong><span>Trusted vendors</span></div>
-        <div><strong data-count="8">0</strong><span>Years of experience</span></div> -->
-      <!-- </div> -->
+    
     </div>
+    
 
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span></span>Wedding<i>✦</i><span>Engagement</span><i>✦</i><span>Reception Party</span><i>✦</i><span>Anniversary</span><i>✦</i><span>Birthday Celebration</span><i>✦</i>
-      <span>Baby Shower</span><i>✦</i><span>Themed Parties</span><i>✦</i><span>Wedding</span><i>✦</i><span>Engagement</span><i>✦</i><span>Reception Party</span><i>✦</i>
-    </div>
-  </div>
-
-
-<!-- GALL -->
-
-<section class="section gallery" id="gallery">
-  <div class="section__head reveal">
-    <p class="eyebrow">Gallery</p>
-    <h2>Moments </h2>
-  </div>
-
-  <div class="grid" id="grid">
-
-
-     <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/1.webp' %}" tabindex="0">
-      <div class="card__img">
-        <img src="{% static 'ktm/IMG_8556.webp' %}" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_8577.webp' %}" tabindex="0">
-      <div class="card__img">
-        <img src="{% static 'ktm/IMG_8577.webp' %}" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/3.webp' %}" tabindex="0">
-      <div class="card__img">
-        <img src="{% static 'ktm/3.webp' %}" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_9803.webp' %}" tabindex="0">
-      <div class="card__img">
-        <img src="{% static 'ktm/IMG_9803.webp' %}" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/5.webp' %}" tabindex="0">
-      <div class="card__img">
-        <img src="{% static 'ktm/5.webp' %}" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-
-    </figure>
-
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_0072.webp' %}" tabindex="0">
-      <div class="card__img">
-        <img src="{% static 'ktm/IMG_0072.webp' %}" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_0763.webp' %}" tabindex="0">
-      <div class="card__img">
-        <img src="{% static 'ktm/IMG_0763.webp' %}" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_0835.webp' %}" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/6.webp" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_0850.webp' %}" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/1.8.webp" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/4.webp' %}" tabindex="0">
-      <div class="card__img">
-        <img src="{% static 'ktm/4.webp' %}" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-    
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_9806.webp' %}" tabindex="0">
-      <div class="card__img">
-        <img src="{% static 'ktm/IMG_9806.webp' %}" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-    
-     <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_8577.webp' %}" tabindex="0">
-      <div class="card__img">
-        <img src="{% static 'ktm/IMG_8577.webp' %}" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-     <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_8583.webp' %}" tabindex="0">
-      <div class="card__img">
-        <img src="{% static 'ktm/IMG_8583.webp' %}" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-    
-
-    <figure class="card reveal" data-cat="sports-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871460/7.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/7.webp" alt="Football event display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="commencement" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871459/8.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871459/8.webp" alt="DAAI Fellowship welcome display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="commencement" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871457/1.1.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871457/1.1.webp" alt="DAAI Fellowship Commencement 2026 entrance" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="commencement" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871453/1.2.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871453/1.2.webp" alt="Audience at the commencement stage" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="registration" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871451/1.3.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871451/1.3.webp" alt="Registration display for DAAI Fellowship Commencement 2026" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="graduation" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871448/1.4.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871448/1.4.webp" alt="Class of 2023 event backdrop" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="graduation" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871447/1.5.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871447/1.5.webp" alt="Graduates on stage at a graduation ceremony" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="university-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871445/1.6.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871445/1.6.webp" alt="Freshers program stage display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="university-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871444/1.7.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871444/1.7.webp" alt="Stage setup for a university celebration" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="event-design" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871441/1.8.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871441/1.8.webp" alt="Colorful illuminated event entrance" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="university-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871438/1.9.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871438/1.9.webp" alt="University event entrance display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="brand-activation" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871437/2.2.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871437/2.2.webp" alt="Branded celebration display outside a storefront" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="graduation" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871430/6.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871430/6.webp" alt="Graduation day photo display outside IEC" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="conference" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871429/7.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871429/7.webp" alt="Namaste Nepal stage with speakers" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="graduation" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871426/8.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871426/8.webp" alt="Graduates gathered on stage" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-
-
-    <figure class="card reveal" data-cat="school-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871422/10.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871422/10.webp" alt="PGS Stars event display outside a school" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="graduation" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871420/7.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871420/7.webp" alt="Graduation 2026 stage display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="awards-ceremony" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871420/10.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871420/10.webp" alt="Awards night stage and audience seating" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="seminar" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871418/7.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871418/7.webp" alt="Seminar room set up with a presentation screen" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="corporate-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871417/9.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871417/9.webp" alt="Green branded event stage and display" loading="lazy" decoding="async">
-      </div>
-    </figure>
-
-    <figure class="card reveal" data-cat="press-conference" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/f_auto,q_auto/v1791871416/2.2.webp" tabindex="0">
-      <div class="card__img">
-        <img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871416/2.2.webp" alt="Panel seated at a press conference" loading="lazy" decoding="async">
-      </div>
-    </figure>
-  </div>
-
-  <div class="gallery-more">
-    <button id="galleryMoreBtn" type="button">Explore More</button>
+<section class="intro" aria-label="Wedding planning in Kathmandu">
+  <div class="wrap intro__grid">
+    <p class="eyebrow">For the day you have dreamed about</p>
+    <h2>A wedding that feels <em>like you.</em></h2>
+    <p class="intro__lead">From the first family gathering to the final dance, we bring your traditions, people, and ideas together in one beautiful celebration.</p>
   </div>
 </section>
 
-
+<div class="gallery__ornament intro-services__ornament" aria-hidden="true"><span></span><img src="{% static 'ktm/gallery-botanical-ornament.png' %}" alt=""><span></span></div>
 
 <!-- SERVICE -->
 <section class="services" id="services">
   <div class="services__head">
     <p class="eyebrow">Services</p>
-    <h2>A real partner <em>not a vendor in disguise</em></h2>
-    <p class="section__lead">Most planners just execute a checklist. We take initiative anticipating needs, coordinating every detail, and refining the experience with every event.</p>
+    <h2>Every detail, <em>beautifully in place</em></h2>
   </div>
 
   <div class="services__row-wrap">
     <div class="services__row" id="servicesRow">
 
       
-      <article class="service-card" {% if forloop.first %}data-default="true"{% endif %}>
+      <article class="service-card" >
 
         <span class="service-card__num">
         
         </span>
 
         <div class="service-card__visual">
-          <img
-            class="service-card__img"
-            src="{%static 'ktm/IMG_9806.webp' %}"
-            alt="Wedding"
-            loading="lazy">
+          <img class="service-card__img" src="{% static 'ktm/IMG_9806.webp' %}" alt="Wedding" loading="lazy">
         </div>
 
-        <h3 class="service-card__title">
-          Wedding
-        </h3>
+        <h3 class="service-card__title">Wedding</h3>
 
-        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">
-          Celebrate the beginning of your journey with beautifully curated engagement and pre-wedding events, thoughtfully designed with elegant décor, exquisite details, and seamless coordination.
-        </p>
+        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">Celebrate your wedding with thoughtful planning, elegant decor, and smooth coordination from the first detail to the final dance.</p>
 
         <button
           type="button"
@@ -405,27 +127,19 @@
       
 
 
-       <article class="service-card" {% if forloop.first %}data-default="true"{% endif %}>
+       <article class="service-card" >
 
         <span class="service-card__num">
         
         </span>
 
         <div class="service-card__visual">
-          <img
-            class="service-card__img"
-            src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871457/1.3.webp"
-            alt="Engagement"
-            loading="lazy">
+          <img class="service-card__img" src="{% static 'ktm/IMG_8577.webp' %}" alt="Engagement" loading="lazy">
         </div>
 
-        <h3 class="service-card__title">
-          Engagement
-        </h3>
+        <h3 class="service-card__title">Engagement</h3>
 
-        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">
-          Celebrate the beginning of your journey with beautifully curated engagement and pre-wedding events, thoughtfully designed with elegant décor, exquisite details, and seamless coordination.
-        </p>
+        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">Bring family and friends together for a joyful engagement celebration with personal styling and seamless planning.</p>
 
         <button
           type="button"
@@ -439,16 +153,10 @@
        <article class="service-card" >
         <span class="service-card__num"></span>
         <div class="service-card__visual">
-          <img
-            class="service-card__img"
-            src="{%static 'ktm/IMG_8583.webp' %}"
-            alt="Reception Party "
-            loading="lazy">
+          <img class="service-card__img" src="{% static 'ktm/IMG_8583.webp' %}" alt="Reception Party" loading="lazy">
         </div>
-        <h3 class="service-card__title">Reception Party </h3>
-        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">
-          Celebrate the beginning of your journey with beautifully curated engagement and pre-wedding events, thoughtfully designed with elegant décor, exquisite details, and seamless coordination.
-        </p>
+        <h3 class="service-card__title">Reception Party</h3>
+        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">Welcome your guests to a memorable reception with beautiful decor, warm hospitality, and a celebration that flows effortlessly.</p>
         <button
           type="button"
           class="service-card__book"
@@ -461,16 +169,10 @@
        <article class="service-card" >
         <span class="service-card__num"></span>
         <div class="service-card__visual">
-          <img
-            class="service-card__img"
-            src="{%static 'ktm/IMG_8556.webp' %}"
-            alt="Anniversary "
-            loading="lazy">
+          <img class="service-card__img" src="{% static 'ktm/IMG_8556.webp' %}" alt="Anniversary" loading="lazy">
         </div>
-        <h3 class="service-card__title">Anniversary </h3>
-        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">
-          Celebrate the beginning of your journey with beautifully curated engagement and pre-wedding events, thoughtfully designed with elegant décor, exquisite details, and seamless coordination.
-        </p>
+        <h3 class="service-card__title">Anniversary</h3>
+        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">Mark another year together with a meaningful celebration, tailored details, and a setting made for sharing memories.</p>
         <button
           type="button"
           class="service-card__book"
@@ -483,16 +185,10 @@
        <article class="service-card" >
         <span class="service-card__num"></span>
         <div class="service-card__visual">
-          <img
-            class="service-card__img"
-            src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871457/2.1.webp"
-            alt="Birthday Celebration "
-            loading="lazy">
+          <img class="service-card__img" src="{% static 'ktm/IMG_0072.webp' %}" alt="Birthday Celebration" loading="lazy">
         </div>
-        <h3 class="service-card__title">Birthday Celebration </h3>
-        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">
-          Celebrate the beginning of your journey with beautifully curated engagement and pre-wedding events, thoughtfully designed with elegant décor, exquisite details, and seamless coordination.
-        </p>
+        <h3 class="service-card__title">Birthday Celebration</h3>
+        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">Celebrate in your own style with a lively birthday gathering, thoughtful decor, and all the details taken care of.</p>
         <button
           type="button"
           class="service-card__book"
@@ -506,16 +202,10 @@
       <article class="service-card" >
         <span class="service-card__num"></span>
         <div class="service-card__visual">
-          <img
-            class="service-card__img"
-            src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871457/1.1.webp"
-            alt=" Baby Shower"
-            loading="lazy">
+          <img class="service-card__img" src="{% static 'ktm/7.webp' %}" alt="Baby Shower" loading="lazy">
         </div>
-        <h3 class="service-card__title"> Baby Shower </h3>
-        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">
-          Celebrate the beginning of your journey with beautifully curated engagement and pre-wedding events, thoughtfully designed with elegant décor, exquisite details, and seamless coordination.
-        </p>
+        <h3 class="service-card__title">Baby Shower</h3>
+        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">Gather loved ones for a warm baby shower with charming styling, a welcoming atmosphere, and personal touches.</p>
         <button
           type="button"
           class="service-card__book"
@@ -527,16 +217,10 @@
       <article class="service-card" >
         <span class="service-card__num"></span>
         <div class="service-card__visual">
-          <img
-            class="service-card__img"
-            src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871457/9.webp"
-            alt="Themed Parties"
-            loading="lazy">
+          <img class="service-card__img" src="{% static 'ktm/IMG_8583.webp' %}" alt="Themed Parties" loading="lazy">
         </div>
-        <h3 class="service-card__title"> Themed Parties</h3>
-        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">
-          Celebrate the beginning of your journey with beautifully curated engagement and pre-wedding events, thoughtfully designed with elegant décor, exquisite details, and seamless coordination.
-        </p>
+        <h3 class="service-card__title">Themed Parties</h3>
+        <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">Turn your idea into a complete celebration with coordinated decor, atmosphere, and details that bring the theme to life.</p>
         <button
           type="button"
           class="service-card__book"
@@ -561,147 +245,255 @@
   <!-- ABOUT -->
 <section class="section about" id="about">
   <div class="about__media reveal">
-    <div class="about__gallery-col">
-      <div class="about__img about__img--wide"><img src="{% static 'ktm/IMG_8577.webp' %}" alt="KTM Event Manager team setting up a celebration" loading="lazy"></div>
-      <div class="about__img about__img--tall"><img src="{% static 'ktm/IMG_8556.webp' %}" alt="Team members at work" loading="lazy"></div>
-    </div>
-    <div class="about__gallery-col">
-      <div class="about__img about__img--tall"><img src="{% static 'ktm/IMG_9803.webp' %}" alt="Guests enjoying a KTM-planned event" loading="lazy"></div>
-      <div class="about__img about__img--wide"><img src="{% static 'ktm/IMG_8583.webp' %}" alt="Wide view of an event venue styled by KTM" loading="lazy"></div>
+    <div class="about__photo">
+      <img src="{% static 'ktm/1.webp' %}" alt="Red and ivory floral wedding stage with a decorated couple's seat" loading="lazy">
     </div>
     <div class="about__badge"><em>Since</em><strong>2018</strong></div>
   </div>
 
   <div class="section__head reveal">
-    <p class="eyebrow">About</p>
-    <h2 class="reveal">Thoughtfully planned. <em>Beautifully celebrated.</em></h2>
+    <p class="eyebrow">about us</p>
+    <h2>Thoughtfully planned. <em>Beautifully yours.</em></h2>
     <div class="about__numbers reveal">
-      <div class="about__num-item"><span class="about__num">1.</span><h3>Who We Are</h3><p>A complete event management and production solution delivering creative concepts, professional production seamless coordination and complete event execution.</p></div>
-      <div class="about__num-item"><span class="about__num">2.</span><h3>What We Do</h3><p>From concept to execution, we handle Decore &amp;sStyling, Logistics &amp; Guest Experience, Concept &amp; Creative, Artist &amp; Entertainment Management, Audio Visual &amp; Production, Branding &amp; Design and Venue &amp; Hospitality.</p></div>
-      <div class="about__num-item"><span class="about__num">3.</span><h3>How Do We Help</h3><p>Dedicated coordinators, trusted vendors, and hands-on planning at every stage.</p></div>
-      <div class="about__num-item"><span class="about__num">4.</span><h3>Create Success Story</h3><p>Turning your vision into a celebration your guests will talk about for years.</p></div>
+      <div class="about__num-item"><span class="about__num">01</span><h3>Your story</h3><p>Every detail begins with the two of you, your traditions, and the way you want the day to feel.</p></div>
+      <div class="about__num-item"><span class="about__num">02</span><h3>The setting</h3><p>Floral mandaps, candlelit tables, and thoughtful styling made personal to your celebration.</p></div>
+      <div class="about__num-item"><span class="about__num">03</span><h3>Every moment</h3><p>From the first family gathering to the final farewell, each part feels connected and cared for.</p></div>
+      <div class="about__num-item"><span class="about__num">04</span><h3>Seamless care</h3><p>Our team coordinates the people and details, so you can be present for the moments that matter.</p></div>
     </div>
 
-    <button type="button" class="btn btn--gold reveal" id="aboutBookBtn">Visit the Studio</button>
+    <button type="button" class="btn btn--gold reveal" id="aboutBookBtn">Plan your wedding</button>
   </div>
 </section>
 
-  <!-- CONTACT -->
-  <section class="section contact" id="contact">
-    <div class="section__head reveal">
-      <p class="eyebrow">Contact</p>
-      <h2>Let's plan your <em>celebration</em></h2>
-      <p class="section__lead">Tell us the occasion and we'll reply within one working day.</p>
-    </div>
-    <div class="contact__wrap">
-      <form method="post" data-api-form="contact" class="form reveal" id="form" novalidate>
-        {% csrf_token %}
+<!-- GALL -->
 
-          <!-- FULL WIDTH: NAME -->
-          <div class="field field--full">
-            <input type="text" name="name" id="name" required placeholder=" " />
-            <label for="name">Your name</label>
-          </div>
+<section class="section gallery" id="gallery">
+  <div class="section__head reveal">
+    <p class="eyebrow">Our portfolio</p>
+    <h2>Wedding moments</h2>
+  </div>
 
-          <!-- EMAIL + CONTACT -->
-          <div class="form-row">
+  <div class="grid" id="grid">
 
-            <div class="field">
-              <input type="email" name="email" id="email" required placeholder=" " />
-              <label for="email">Email address</label>
-            </div>
 
-            <div class="field">
-              <input type="tel" name="contact_number" id="contact" required placeholder=" " />
-              <label for="contact">Contact number</label>
-            </div>
-          </div>
+    <figure class="card reveal" data-cat="press-conference" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871416/2.2.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871416/2.2.webp" alt="Panel seated at a press conference" loading="lazy" decoding="async"></div>
+    </figure>
 
-          <!-- Event + Date -->
-          <div class="form-row">
+    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_8556.webp' %}" tabindex="0">
+      <div class="card__img"><img src="{% static 'ktm/IMG_8556.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
 
-            <!-- Event -->
-            <div class="field field--select">
-              <select name="event_types" id="event" required>
-                <option value="" disabled selected></option>
-                <option value="Wedding">Wedding</option>
-                <option value="Engagement">Engagement</option>
-                <option value="Reception Party">Reception Party</option>
-                <option value="Anniversary">Anniversary</option>
-                <option value="Birthday Celebration">Birthday Celebration</option>
-                <option value="Baby Shower">Baby Shower</option>
-                <option value="Themed Parties">Themed Parties</option>
-                <option value="Other">Other</option>
-              </select>
+    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_8577.webp' %}" tabindex="0">
+      <div class="card__img"><img src="{% static 'ktm/IMG_8577.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
 
-              <label for="event">Event</label>
-            </div>
+    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/3.webp' %}" tabindex="0">
+      <div class="card__img"><img src="{% static 'ktm/3.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
 
-            <!-- Date -->
-            <div class="field field--date">
-              <input type="date" name="event_date" id="eventDate" required />
-              <label for="eventDate">Event date</label>
-            </div>
+    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_9803.webp' %}" tabindex="0">
+      <div class="card__img"><img src="{% static 'ktm/IMG_9803.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
 
-          </div>
+    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/5.webp' %}" tabindex="0">
+      <div class="card__img"><img src="{% static 'ktm/5.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
 
-          <!-- FULL WIDTH: MESSAGE -->
-          <div class="field field--full">
-            <textarea name="message" id="message" rows="4" maxlength="60" required placeholder=" "></textarea>
-            <label for="message">Message</label>
-            <small class="field__count" id="messageCount">0/60</small>
-          </div>
+    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_0072.webp' %}" tabindex="0">
+      <div class="card__img"><img src="{% static 'ktm/IMG_0072.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
 
-          <button type="submit" class="btn btn--gold btn--full">
-            Send Enquiry
-          </button>
+    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_0763.webp' %}" tabindex="0">
+      <div class="card__img"><img src="{% static 'ktm/IMG_0763.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
 
-          <p class="form__note" id="formNote" role="status" aria-live="polite"></p>
+    <figure class="card reveal" data-cat="sports-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/6.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/6.webp" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
 
-        </form>
-      <aside class="contact__info reveal">
-        <div><h4>Location</h4><p>Naxal Bhatbhateni, Kathmandu<br />Nepal</p></div>
-        <div ><h4>Contact Us</h4><p> <a href="mailto:hello@ktm.example">eventplannerktm@gmail.com</a></p>
-        <p class="contact"><a href="tel:+9779841632488">+977-9841632488</a><br><a href="tel:+9779743226391">+977-9743226391</a></p></div>
+    <figure class="card reveal" data-cat="sports-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/1.8.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/1.8.webp" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
 
-        <div class="socials" style="display:flex;gap:20px;flex-wrap:wrap;">
-          <a href="https://www.instagram.com/ktmeventplanner/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
-              <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" stroke="currentColor" stroke-width="1.5"/>
-              <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.5"/>
-              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
-            </svg>
-            <span>Instagram</span>
-          </a>
+    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/4.webp' %}" tabindex="0">
+      <div class="card__img"><img src="{% static 'ktm/4.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
 
-          <a href="https://www.facebook.com/ktmeventplanner/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M13.5 21v-7.9h2.65l.4-3.08h-3.05V8.05c0-.89.25-1.5 1.52-1.5h1.63V3.8A21.9 21.9 0 0 0 14.3 3.7c-2.36 0-3.98 1.44-3.98 4.08v2.24H7.65v3.08h2.67V21h3.18Z"/></svg>
-            <span>Facebook</span>
-          </a>
+    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_9806.webp' %}" tabindex="0">
+      <div class="card__img"><img src="{% static 'ktm/IMG_9806.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
 
-          <a href="https://wa.me/9779743226391" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;">
-            <!-- keep your existing WhatsApp <svg>...</svg> here -->
-            <span>WhatsApp</span>
-          </a>
+    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_8577.webp' %}" tabindex="0">
+      <div class="card__img"><img src="{% static 'ktm/IMG_8577.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_8583.webp' %}" tabindex="0">
+      <div class="card__img"><img src="{% static 'ktm/IMG_8583.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="sports-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/7.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/7.webp" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="commencement" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871459/8.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871459/8.webp" alt="DAAI Fellowship welcome display" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="commencement" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871457/1.1.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871457/1.1.webp" alt="DAAI Fellowship Commencement 2026 entrance" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="commencement" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871453/1.2.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871453/1.2.webp" alt="Audience at the commencement stage" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="registration" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871451/1.3.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871451/1.3.webp" alt="Registration display for DAAI Fellowship Commencement 2026" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="graduation" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871448/1.4.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871448/1.4.webp" alt="Class of 2023 event backdrop" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="graduation" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871447/1.5.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871447/1.5.webp" alt="Graduates on stage at a graduation ceremony" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="university-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871445/1.6.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871445/1.6.webp" alt="Freshers program stage display" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="university-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871444/1.7.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871444/1.7.webp" alt="Stage setup for a university celebration" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="event-design" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871441/1.8.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871441/1.8.webp" alt="Colorful illuminated event entrance" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="university-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871438/1.9.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871438/1.9.webp" alt="University event entrance display" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="brand-activation" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871437/2.2.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871437/2.2.webp" alt="Branded celebration display outside a storefront" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="graduation" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871430/6.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871430/6.webp" alt="Graduation day photo display outside IEC" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="conference" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871429/7.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871429/7.webp" alt="Namaste Nepal stage with speakers" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="graduation" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871426/8.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871426/8.webp" alt="Graduates gathered on stage" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="school-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871422/10.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871422/10.webp" alt="PGS Stars event display outside a school" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="graduation" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871420/7.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871420/7.webp" alt="Graduation 2026 stage display" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="awards-ceremony" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871420/10.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871420/10.webp" alt="Awards night stage and audience seating" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="seminar" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871418/7.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871418/7.webp" alt="Seminar room set up with a presentation screen" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="corporate-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871417/9.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871417/9.webp" alt="Green branded event stage and display" loading="lazy" decoding="async"></div>
+    </figure>
+  </div>
+
+  <div class="gallery__story">
+    <div class="gallery__ornament" aria-hidden="true"><span></span><img src="{% static 'ktm/gallery-botanical-ornament.png' %}" alt=""><span></span></div>
+    <h3>Discover the perfect setting for your love story with our exquisite wedding celebrations.</h3>
+    <p>Explore the details, thoughtful styling, and beautiful spaces that make every celebration feel personal. From an intimate gathering to a grand reception, we bring your vision to life with care.</p>
+  </div>
+
+  <div class="gallery-more">
+    <button id="galleryMoreBtn" type="button">Explore More</button>
+  </div>
+</section>
+
+<!-- <section class="cta" aria-label="Plan your wedding">
+  <img src="{% static 'ktm/7.webp' %}" alt="" loading="lazy">
+  <div class="wrap cta__in">
+    <div><h2>Have a wedding coming up?</h2><p>Tell us what you are dreaming of. We will help bring it to life.</p></div>
+    <a class="btn btn--red" href="#enquiryForm">Plan Your Wedding</a>
+  </div>
+</section> -->
+
+  <!-- WEDDING CONTACT / FAQ -->
+  <section class="wedding-contact" id="contact">
+    <div class="wedding-contact__hero">
+      <div class="wedding-contact__hero-bg" aria-hidden="true"></div>
+      <div class="wedding-contact__top wrap">
+        <div class="wedding-contact__intro">
+          <p class="eyebrow">Kathmandu wedding planning</p>
+          <h2>Your day,<br><em>beautifully yours.</em></h2>
+          <p>We bring your people, traditions, and ideas together in a celebration that feels like you.</p>
+          <a class="wedding-contact__pill" href="#enquiryForm">Contact Us</a>
         </div>
-      </aside>
+        <div class="wedding-contact__features">
+          <article><img src="{% static 'ktm/IMG_9803.webp' %}" alt="Wedding mandap and ceremony" loading="lazy"><h3>Thoughtful planning</h3><p>Every detail cared for from first idea to final dance.</p></article>
+          <article><img src="{% static 'ktm/IMG_8556.webp' %}" alt="Floral reception styling" loading="lazy"><h3>Personal styling</h3><p>Floral details and settings that reflect your story.</p></article>
+          <article><img src="{% static 'ktm/IMG_8583.webp' %}" alt="Wedding reception prepared for guests" loading="lazy"><h3>Seamless celebrations</h3><p>A calm, caring team beside you on the day.</p></article>
+        </div>
+      </div>
     </div>
-  </section>
+
+    <div class="wedding-contact__faq">
+      <div class="wedding-contact__photos wedding-contact__photos--left">
+        <img class="wedding-contact__photo wedding-contact__photo--small" src="{% static 'ktm/1.webp' %}" alt="Wedding stage with flowers" loading="lazy">
+        <img class="wedding-contact__photo wedding-contact__photo--large" src="{% static 'ktm/IMG_8577.webp' %}" alt="Floral wedding entrance" loading="lazy">
+      </div>
+      <div class="wedding-contact__questions">
+        <h2>You may be wondering...</h2>
+        <details><summary>When should we start planning?</summary><p>Reach out as soon as you have a date or season in mind. We can help shape the plan from there.</p></details>
+        <details><summary>Can we customize our celebration?</summary><p>Yes. We shape the styling, schedule, and details around your traditions and preferences.</p></details>
+        <details><summary>Do you manage everything on the day?</summary><p>Our team coordinates the details and vendors so you can stay present with your guests.</p></details>
+        <details><summary>Do you plan events outside Kathmandu?</summary><p>Tell us about your venue and location and we will discuss the arrangements with you.</p></details>
+        <div class="wedding-contact__talk"><span>Still have a question?</span><a href="#enquiryForm">Let's talk</a></div>
+      </div>
+      <div class="wedding-contact__photos wedding-contact__photos--right">
+        <img class="wedding-contact__photo wedding-contact__photo--large" src="{% static 'ktm/IMG_9806.webp' %}" alt="Wedding stage and seating" loading="lazy">
+      </div>
+    </div>
+
+    <section class="wedding-contact__enquiry" id="enquiryForm" aria-labelledby="weddingEnquiryTitle">
+      <div class="wedding-contact__enquiry-copy">
+        <p class="eyebrow">Let's plan together</p>
+        <h2 id="weddingEnquiryTitle">Tell us about your <em>celebration.</em></h2>
+        <p>Share a few details and our team will be in touch to start planning your day.</p>
+      </div>
+      <form method="post" data-api-form="contact" class="form wedding-contact__form" id="form" novalidate>
+        <div class="field"><input type="text" name="name" id="name" required placeholder=" "><label for="name">Your name</label></div>
+        <div class="field"><input type="tel" name="contact_number" id="contact" required placeholder=" "><label for="contact">Contact number</label></div>
+        <div class="field field--select"><select name="event_types" id="event" required><option value="" disabled selected></option><option value="Wedding">Wedding</option><option value="Engagement">Engagement</option><option value="Reception Party">Reception Party</option><option value="Anniversary">Anniversary</option><option value="Birthday Celebration">Birthday Celebration</option><option value="Baby Shower">Baby Shower</option><option value="Themed Parties">Themed Parties</option><option value="Other">Other</option></select><label for="event">Event type</label></div>
+        <div class="field field--date"><input type="date" name="event_date" id="eventDate" required><label for="eventDate">Event date</label></div>
+        <div class="field field--full"><textarea name="message" id="message" rows="3" maxlength="60" required placeholder=" "></textarea><label for="message">Message (60 characters max)</label></div>
+        <button class="btn btn--red" type="submit">Send enquiry</button>
+        <p class="form__note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+</section>
 </main>
 
 <!-- FOOTER -->
 <footer class="footer">
-
-  <svg class="footer__tri" viewBox="0 0 1120 440" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <polyline points="650,0 1000,320 1120,180" fill="none" stroke="var(--line)" stroke-width="1"/>
-    <polyline points="820,300 1120,0" fill="none" stroke="var(--line)" stroke-width="1"/>
-    <polyline points="930,440 1050,300" fill="none" stroke="var(--line)" stroke-width="1"/>
-  </svg>
-
-  <div class="footer__inner">
+<div class="footer__inner">
     <div class="footer__brand">
       <a class="footer__logo" href="#home">
-        <img alt="KTM Event Planner Logo" class="footer__logo-mark" src="{% static 'ktm/1.png' %}">
+        <img alt="KTM Event Planner Logo" class="footer__logo-mark" src="{% static 'ktm/KTM_logo_white.png' %}">
         <!-- <span class="footer__logo-text">Event Planner<em>Kathmandu</em></span> -->
       </a>
       <p>Thoughtfully planned, beautifully celebrated weddings, celebrations, and corporate events across Kathmandu.</p>
@@ -749,6 +541,15 @@
         <li><a href="#themed">Themed Parties</a></li>
       </ul>
     </div>
+
+    <div class="footer__col footer__contact-col">
+      <h4>Visit &amp; Call</h4>
+      <ul>
+        <li><span>Studio</span><br><span>Naxal Bhatbhateni,<br>Kathmandu</span></li>
+        <li><span>Phone</span><br><a href="tel:+9779841632488">+977-9841632488</a></li>
+        <li><span>Email</span><br><a href="mailto:eventplannerktm@gmail.com">eventplannerktm@gmail.com</a></li>
+      </ul>
+    </div>
   </div>
 
 
@@ -757,14 +558,18 @@
   </button>
 
 
-  <div class="footer__bar">Copyright © 2026, KTM Event Manager. All Rights Reserved.</div>
+  <div class="footer__bar"><span>Copyright &copy; 2026, KTM Event Manager. All Rights Reserved.</span><span>Crafted in Kathmandu &hearts; &middot; <a href="#home">Back to top &#8593;</a></span></div>
 </footer>
 
 <div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox__close" id="lightboxClose" aria-label="Close image">×</button>
+  <button class="lightbox__close" id="lightboxClose" aria-label="Close image"></button>
   <img id="lightboxImg" alt="Enlarged collection image" />
 </div>
 
-<script src="{% static 'scripts.js' %}"></script>
+<script src="{% static 'scripts.js' %}?v=8"></script>
+<script src="{% static 'js/vendor/gsap.min.js' %}"></script>
+<script src="{% static 'js/vendor/scrollTrigger.min.js' %}"></script>
+<script src="{% static 'js/vendor/lenis.min.js' %}"></script>
+<script src="{% static 'js/motion.js' %}?v=1"></script>
 </body>
 </html>

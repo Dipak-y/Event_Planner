@@ -94,7 +94,7 @@
   var cards = Array.prototype.slice.call(document.querySelectorAll("#grid .card"));
   var moreBtn = document.getElementById("galleryMoreBtn");
   var showAll = false;
-  var INITIAL_COUNT = 8;
+  var INITIAL_COUNT = 4;
 
   function updateGallery() {
     /* FIX: no .chip elements in the HTML -> default to "all" instead of crashing */
@@ -131,7 +131,21 @@
   if (moreBtn) {
     moreBtn.addEventListener("click", function () {
       showAll = !showAll;
-      updateGallery();
+      var activeChip = document.querySelector(".chip.is-active");
+      var filter = activeChip ? activeChip.getAttribute("data-filter") : "all";
+      var visibleCards = cards.filter(function (card) {
+        return filter === "all" || card.getAttribute("data-cat") === filter;
+      });
+
+      cards.forEach(function (card) {
+        var matches = filter === "all" || card.getAttribute("data-cat") === filter;
+        var position = visibleCards.indexOf(card);
+        var shouldShow = matches && (showAll || position < INITIAL_COUNT);
+        card.hidden = !shouldShow;
+        card.classList.toggle("is-hidden", !shouldShow);
+        if (shouldShow) card.classList.add("is-in");
+      });
+      moreBtn.textContent = showAll ? "Show Less" : "Explore More";
 
       /* Show Less: the grid collapses and the page jumps down to another section,
          so scroll back to the top of the gallery */
@@ -147,6 +161,12 @@
   }
 
   updateGallery();
+  window.addEventListener("resize", function () {
+    var count = 4;
+    if (count === INITIAL_COUNT) return;
+    INITIAL_COUNT = count;
+    updateGallery();
+  }, { passive: true });
 
   /* ---------- lightbox ---------- */
   var lightbox = document.getElementById("lightbox");
@@ -186,6 +206,38 @@
     })();
   }
 
+  /* ---------- three second hero photo rotation ---------- */
+  var heroSlides = Array.prototype.slice.call(document.querySelectorAll("#heroSlides .hero__slide"));
+  var heroCount = document.getElementById("heroCount");
+  var heroBarFill = document.getElementById("heroBarFill");
+  var heroPrev = document.getElementById("heroPrev");
+  var heroNext = document.getElementById("heroNext");
+  var heroSection = document.getElementById("home");
+  var heroSlideIndex = 0;
+  function showHeroSlide(nextIndex) {
+    if (heroSlides.length < 2) return;
+    nextIndex = (nextIndex + heroSlides.length) % heroSlides.length;
+    if (nextIndex === heroSlideIndex) return;
+    heroSlides.forEach(function (slide) { slide.classList.remove("is-leaving"); });
+    heroSlides[heroSlideIndex].classList.remove("is-active");
+    heroSlides[heroSlideIndex].classList.add("is-leaving");
+    heroSlideIndex = nextIndex;
+    heroSlides[heroSlideIndex].classList.add("is-active");
+    if (heroSection) {
+      heroSection.classList.add("is-changing");
+      window.setTimeout(function () { heroSection.classList.remove("is-changing"); }, 420);
+    }
+    if (heroCount) heroCount.textContent = String(heroSlideIndex + 1).padStart(2, "0");
+    if (heroBarFill) heroBarFill.style.width = ((heroSlideIndex + 1) / heroSlides.length * 100) + "%";
+  }
+  if (heroPrev) heroPrev.addEventListener("click", function () { showHeroSlide(heroSlideIndex - 1); });
+  if (heroNext) heroNext.addEventListener("click", function () { showHeroSlide(heroSlideIndex + 1); });
+  if (heroSlides.length > 1 && !window.matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    window.setInterval(function () {
+      if (document.visibilityState !== "hidden") showHeroSlide(heroSlideIndex + 1);
+    }, 3000);
+  }
+
   /* ---------- parallax hero ---------- */
   var heroMedia = document.querySelector(".hero__media img");
   if (heroMedia && !window.matchMedia("(prefers-reduced-motion:reduce)").matches) {
@@ -215,12 +267,11 @@
     eventDate.setAttribute("min", todayDate);
   }
 
-  /* ---------- EmailJS (contact + booking) ---------- */
+  /* ---------- EmailJS enquiry delivery ---------- */
   var EMAILJS = {
     serviceId: "service_5lophjf",
     publicKey: "OWYN_oXM6TeZTPDf-",
-    contactTemplate: "template_udnu8km",
-    bookingTemplate: "template_udnu8km"   /* change if booking has its own template */
+    contactTemplate: "template_udnu8km"
   };
 
   /* hidden honeypot field: real people never fill it, bots do */
@@ -236,7 +287,6 @@
     f.appendChild(hp);
   }
   addHoneypot(document.getElementById("form"));
-  addHoneypot(document.getElementById("bookingForm"));
 
   /* keep a copy in the Django admin too (best effort, never blocks the email) */
   function saveToDjango(f) {
@@ -428,124 +478,48 @@
   }
 
 
-  /* ---------- booking modal (Book Event) ---------- */
-  var bookingModal = document.getElementById("bookingModal");
-  var bookingClose = document.getElementById("bookingClose");
-  var bookingForm = document.getElementById("bookingForm");
-  var bookingNote = document.getElementById("bookingNote");
+  /* ---------- booking links scroll to the single enquiry form ---------- */
   var navBookBtn = document.getElementById("navBookBtn");
+  var navBookBtnMenu = document.getElementById("navBookBtnMenu");
   var aboutBookBtn = document.getElementById("aboutBookBtn");
   var backToTop = document.getElementById("backToTop");
 
   function openBooking(eventType) {
-    bookingModal.classList.add("is-open");
-    bookingModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-
-    if (eventType) {
-      var sel = document.getElementById("bookEventType");
-      if (sel) sel.value = eventType;
+    var eventSelect = document.getElementById("event");
+    var formSection = document.getElementById("enquiryForm");
+    if (eventType && eventSelect) eventSelect.value = eventType;
+    if (formSection && window.__lenis) {
+      window.__lenis.scrollTo(formSection, { offset: -72, duration: 1.2 });
+    } else if (formSection) {
+      formSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
   if (backToTop) {
     backToTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.1 });
+      else window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 
-  function closeBooking() {
-    bookingModal.classList.remove("is-open");
-    bookingModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  if (navBookBtn) {
-    navBookBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      openBooking();
-    });
-  }
-
-  var navBookBtnMenu = document.getElementById("navBookBtnMenu");
-  if (navBookBtnMenu) {
-    navBookBtnMenu.addEventListener("click", function (e) {
-      e.preventDefault();
-      setMenu(false);
-      openBooking();
-    });
-  }
-
-  if (aboutBookBtn) {
-    aboutBookBtn.addEventListener("click", function () {
-      openBooking();
-    });
-  }
-
-  document.querySelectorAll(".service-card__book").forEach(function (btn) {
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      openBooking(btn.getAttribute("data-event"));
-    });
+  if (navBookBtn) navBookBtn.addEventListener("click", function (event) {
+    event.preventDefault();
+    openBooking();
   });
 
-  if (bookingClose) {
-    bookingClose.addEventListener("click", closeBooking);
-  }
-
-  if (bookingModal) {
-    bookingModal.addEventListener("click", function (e) {
-      if (e.target === bookingModal) closeBooking();
-    });
-  }
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeBooking();
+  if (navBookBtnMenu) navBookBtnMenu.addEventListener("click", function (event) {
+    event.preventDefault();
+    setMenu(false);
+    openBooking();
   });
 
-  /* ---------- prevent past booking dates ---------- */
+  if (aboutBookBtn) aboutBookBtn.addEventListener("click", function () { openBooking(); });
 
-  var bookDate = document.getElementById("bookDate");
-
-  if (bookDate) {
-    bookDate.setAttribute("min", todayDate);
-  }
-
-  /* ---------- booking form validation ---------- */
-
-  if (bookingForm) {
-    bookingForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var ok = true;
-
-      ["bookName", "bookContact", "bookEventType", "bookDate"].forEach(function (id) {
-        var input = bookingForm.querySelector("#" + id);
-        if (!input) return;
-
-        var valid = input.value.trim() !== "" &&
-          (id !== "bookContact" || /^[0-9]{10}$/.test(input.value.trim()));
-
-        input.parentElement.classList.toggle("is-error", !valid);
-
-        if (!valid) ok = false;
-      });
-
-      e.preventDefault();
-      if (!ok) {
-        bookingNote.className = "form__note is-error";
-        bookingNote.textContent = "Please fill in your name, a 10-digit contact number, event type, and preferred date.";
-        return;
-      }
-      sendForm(bookingForm, bookingNote, EMAILJS.bookingTemplate,
-        "Booking request sent successfully! We will contact you soon.",
-        function () {
-          setTimeout(function () {
-            closeBooking();
-            bookingNote.className = "form__note";
-            bookingNote.textContent = "";
-          }, 2500);
-        });
+  document.querySelectorAll(".service-card__book").forEach(function (button) {
+    button.addEventListener("click", function (event) {
+      event.stopPropagation();
+      openBooking(button.getAttribute("data-event"));
     });
-  }
+  });
 
 })();
