@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="{% static 'style.css' %}?v=76" />
+<link rel="stylesheet" href="{% static 'style.css' %}?v=82" />
 </head>
 
 <body>
@@ -26,8 +26,7 @@
 </div>
 {% endif %}
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="loader__mark">KTM</div>
-  <span class="loader__text">Event Planner</span>
+  <img class="loader__mark" src="{% static 'ktm/KTM_logo_trim.png' %}" alt="KTM Event Planner">
 </div>
 
 <header class="nav" id="nav">
@@ -487,12 +486,8 @@
       </a>
       <p>Thoughtfully planned, beautifully celebrated weddings, celebrations, and corporate events across Kathmandu.</p>
       <div class="footer__social">
-       <a href="https://www.instagram.com/ktmeventplanner/" target="_blank" rel="noopener" aria-label="Instagram"
-   style="display:inline-flex;align-items:center;gap:6px;">
-
-    <svg width="16" height="16" viewBox="0 0 24 24"
-         fill="none" xmlns="http://www.w3.org/2000/svg"
-         style="flex-shrink:0;">
+       <a href="https://www.instagram.com/ktmeventplanner/" target="_blank" rel="noopener" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="3" y="3" width="18" height="18" rx="5"
               stroke="currentColor" stroke-width="1.5"/>
         <circle cx="12" cy="12" r="4"
