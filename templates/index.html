@@ -40,12 +40,11 @@
      src="{% static 'ktm/KTM_logo_trim.png' %}">
       <!-- <span class="nav__logo-text"><em>Kathmandu</em>Event Planner</span> -->
     </a>
-    <nav class="nav__links" id="navLinks" aria-label="Main">
+    <nav class="nav__links" id="navLinks" aria-label="Main" >
       <a href="#home" class="nav__link is-active">Home</a>
-      <a href="#gallery" class="nav__link">Gallery</a>
-      <a href="#services" class="nav__link">Service</a>
       <a href="#about" class="nav__link">About</a>
-      <a href="#contact" class="nav__link">Contact</a>
+      <a href="#services" class="nav__link">Services</a>
+      <a href="#gallery" class="nav__link">Portfolio</a>
       <a href="#enquiryForm" class="nav__cta nav__cta--menu" id="navBookBtnMenu">Book Event</a>
     </nav>
     <a href="#enquiryForm" class="nav__cta" id="navBookBtn">Book Event</a>
@@ -93,7 +92,7 @@
 <!-- SERVICE -->
 <section class="services" id="services">
   <div class="services__head">
-    <p class="eyebrow">Services</p>
+    <p class="eyebrow">Our Services</p>
     <h2>Every detail, <em>beautifully in place</em></h2>
   </div>
 
@@ -219,7 +218,7 @@
         <div class="service-card__visual">
           <img class="service-card__img" src="{% static 'ktm/IMG_8583.webp' %}" alt="Themed Parties" loading="lazy">
         </div>
-        <h3 class="service-card__title">Themed Parties</h3>
+        <h3 class="service-card__title">Themed Party</h3>
         <div class="service-card__more"><div class="service-card__more-inner"><p class="service-card__desc">Turn your idea into a complete celebration with coordinated decor, atmosphere, and details that bring the theme to life.</p>
         <button
           type="button"
@@ -276,8 +275,16 @@
   <div class="grid" id="grid">
 
 
-    <figure class="card reveal" data-cat="press-conference" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871416/2.2.webp" tabindex="0">
-      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871416/2.2.webp" alt="Panel seated at a press conference" loading="lazy" decoding="async"></div>
+    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_8583.webp' %}" tabindex="0">
+      <div class="card__img"><img src="{% static 'ktm/IMG_8583.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="registration" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871451/1.3.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871451/1.3.webp" alt="Registration display for DAAI Fellowship Commencement 2026" loading="lazy" decoding="async"></div>
+    </figure>
+
+    <figure class="card reveal" data-cat="press-conference" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871416/7.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871416/7.webp" alt="Panel seated at a press conference" loading="lazy" decoding="async"></div>
     </figure>
 
     <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_8556.webp' %}" tabindex="0">
@@ -286,10 +293,6 @@
 
     <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_8577.webp' %}" tabindex="0">
       <div class="card__img"><img src="{% static 'ktm/IMG_8577.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
-    </figure>
-
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/3.webp' %}" tabindex="0">
-      <div class="card__img"><img src="{% static 'ktm/3.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
     </figure>
 
     <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_9803.webp' %}" tabindex="0">
@@ -304,9 +307,6 @@
       <div class="card__img"><img src="{% static 'ktm/IMG_0072.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
     </figure>
 
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_0763.webp' %}" tabindex="0">
-      <div class="card__img"><img src="{% static 'ktm/IMG_0763.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
-    </figure>
 
     <figure class="card reveal" data-cat="sports-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/6.webp" tabindex="0">
       <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/6.webp" alt="Football event display" loading="lazy" decoding="async"></div>
@@ -316,10 +316,7 @@
       <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/1.8.webp" alt="Football event display" loading="lazy" decoding="async"></div>
     </figure>
 
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/4.webp' %}" tabindex="0">
-      <div class="card__img"><img src="{% static 'ktm/4.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
-    </figure>
-
+    
     <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_9806.webp' %}" tabindex="0">
       <div class="card__img"><img src="{% static 'ktm/IMG_9806.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
     </figure>
@@ -328,12 +325,10 @@
       <div class="card__img"><img src="{% static 'ktm/IMG_8577.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
     </figure>
 
-    <figure class="card reveal" data-cat="sports-event" data-img="{% static 'ktm/IMG_8583.webp' %}" tabindex="0">
-      <div class="card__img"><img src="{% static 'ktm/IMG_8583.webp' %}" alt="Football event display" loading="lazy" decoding="async"></div>
-    </figure>
+    
 
-    <figure class="card reveal" data-cat="sports-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/7.webp" tabindex="0">
-      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/7.webp" alt="Football event display" loading="lazy" decoding="async"></div>
+    <figure class="card reveal" data-cat="sports-event" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/2.2.webp" tabindex="0">
+      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871460/2.2.webp" alt="Football event display" loading="lazy" decoding="async"></div>
     </figure>
 
     <figure class="card reveal" data-cat="commencement" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871459/8.webp" tabindex="0">
@@ -348,9 +343,6 @@
       <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871453/1.2.webp" alt="Audience at the commencement stage" loading="lazy" decoding="async"></div>
     </figure>
 
-    <figure class="card reveal" data-cat="registration" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871451/1.3.webp" tabindex="0">
-      <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871451/1.3.webp" alt="Registration display for DAAI Fellowship Commencement 2026" loading="lazy" decoding="async"></div>
-    </figure>
 
     <figure class="card reveal" data-cat="graduation" data-img="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871448/1.4.webp" tabindex="0">
       <div class="card__img"><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871448/1.4.webp" alt="Class of 2023 event backdrop" loading="lazy" decoding="async"></div>
@@ -424,12 +416,7 @@
   </div>
 </section>
 
-<!-- <section class="cta" aria-label="Plan your wedding">
-  <img src="{% static 'ktm/7.webp' %}" alt="" loading="lazy">
-  <div class="wrap cta__in">
-    <div><h2>Have a wedding coming up?</h2><p>Tell us what you are dreaming of. We will help bring it to life.</p></div>
-    <a class="btn btn--red" href="#enquiryForm">Plan Your Wedding</a>
-  </div>
+
 </section> -->
 
   <!-- WEDDING CONTACT / FAQ -->
@@ -445,7 +432,7 @@
         </div>
         <div class="wedding-contact__features">
           <article><img src="{% static 'ktm/IMG_9803.webp' %}" alt="Wedding mandap and ceremony" loading="lazy"><h3>Thoughtful planning</h3><p>Every detail cared for from first idea to final dance.</p></article>
-          <article><img src="{% static 'ktm/IMG_8556.webp' %}" alt="Floral reception styling" loading="lazy"><h3>Personal styling</h3><p>Floral details and settings that reflect your story.</p></article>
+          <article><img src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871453/1.2.webp" alt="Floral reception styling" loading="lazy"><h3>Personal styling</h3><p>Floral details and settings that reflect your story.</p></article>
           <article><img src="{% static 'ktm/IMG_8583.webp' %}" alt="Wedding reception prepared for guests" loading="lazy"><h3>Seamless celebrations</h3><p>A calm, caring team beside you on the day.</p></article>
         </div>
       </div>
@@ -454,7 +441,7 @@
     <div class="wedding-contact__faq">
       <div class="wedding-contact__photos wedding-contact__photos--left">
         <img class="wedding-contact__photo wedding-contact__photo--small" src="{% static 'ktm/1.webp' %}" alt="Wedding stage with flowers" loading="lazy">
-        <img class="wedding-contact__photo wedding-contact__photo--large" src="{% static 'ktm/IMG_8577.webp' %}" alt="Floral wedding entrance" loading="lazy">
+        <img class="wedding-contact__photo wedding-contact__photo--large" src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871417/9.webp" alt="Floral wedding entrance" loading="lazy">
       </div>
       <div class="wedding-contact__questions">
         <h2>You may be wondering...</h2>
@@ -465,22 +452,21 @@
         <div class="wedding-contact__talk"><span>Still have a question?</span><a href="#enquiryForm">Let's talk</a></div>
       </div>
       <div class="wedding-contact__photos wedding-contact__photos--right">
-        <img class="wedding-contact__photo wedding-contact__photo--large" src="{% static 'ktm/IMG_9806.webp' %}" alt="Wedding stage and seating" loading="lazy">
+        <img class="wedding-contact__photo wedding-contact__photo--large" src="https://res.cloudinary.com/wr0cndgj/image/upload/c_fill,w_700,h_700,f_auto,q_auto/v1791871457/1.1.webp" alt="Wedding stage and seating" loading="lazy">
       </div>
     </div>
 
     <section class="wedding-contact__enquiry" id="enquiryForm" aria-labelledby="weddingEnquiryTitle">
       <div class="wedding-contact__enquiry-copy">
-        <p class="eyebrow">Let's plan together</p>
         <h2 id="weddingEnquiryTitle">Tell us about your <em>celebration.</em></h2>
         <p>Share a few details and our team will be in touch to start planning your day.</p>
       </div>
       <form method="post" data-api-form="contact" class="form wedding-contact__form" id="form" novalidate>
         <div class="field"><input type="text" name="name" id="name" required placeholder=" "><label for="name">Your name</label></div>
         <div class="field"><input type="tel" name="contact_number" id="contact" required placeholder=" "><label for="contact">Contact number</label></div>
-        <div class="field field--select"><select name="event_types" id="event" required><option value="" disabled selected></option><option value="Wedding">Wedding</option><option value="Engagement">Engagement</option><option value="Reception Party">Reception Party</option><option value="Anniversary">Anniversary</option><option value="Birthday Celebration">Birthday Celebration</option><option value="Baby Shower">Baby Shower</option><option value="Themed Parties">Themed Parties</option><option value="Other">Other</option></select><label for="event">Event type</label></div>
+        <div class="field field--select"><select name="event_types" id="event" required><option value="" disabled selected></option><option value="Wedding">Wedding</option><option value="Engagement">Engagement</option><option value="Reception Party">Reception Party</option><option value="Anniversary">Anniversary</option><option value="Birthday Celebration">Birthday Celebration</option><option value="Baby Shower">Baby Shower</option><option value="Themed Parties">Themed Party</option><option value="Other">Other</option></select><label for="event">Event type</label></div>
         <div class="field field--date"><input type="date" name="event_date" id="eventDate" required><label for="eventDate">Event date</label></div>
-        <div class="field field--full"><textarea name="message" id="message" rows="3" maxlength="60" required placeholder=" "></textarea><label for="message">Message (60 characters max)</label></div>
+        <div class="field field--full"><textarea name="message" id="message" rows="3" maxlength="60" required placeholder=" "></textarea><label for="message">Message </label></div>
         <button class="btn btn--red" type="submit">Send enquiry</button>
         <p class="form__note" id="formNote" role="status" aria-live="polite"></p>
       </form>
@@ -522,10 +508,12 @@
       <h4>Site Map</h4>
       <ul>
         <li><a href="#home">Home</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#services">Services</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Portfolio</a></li>
+        
+        
+  
       </ul>
     </div>
 
@@ -538,7 +526,7 @@
         <li><a href="#engagement">Anniversary</a></li>
         <li><a href="#anniversary">Birthday Celebration</a></li>
         <li><a href="#birthday">Baby Shower</a></li>
-        <li><a href="#themed">Themed Parties</a></li>
+        <li><a href="#themed">Themed Party</a></li>
       </ul>
     </div>
 
@@ -558,7 +546,7 @@
   </button>
 
 
-  <div class="footer__bar"><span>Copyright &copy; 2026, KTM Event Manager. All Rights Reserved.</span><span>Crafted in Kathmandu &hearts; &middot; <a href="#home">Back to top &#8593;</a></span></div>
+  <div class="footer__bar"><span>Copyright &copy; 2026, KTM Event Manager. All Rights Reserved.</span></div>
 </footer>
 
 <div class="lightbox" id="lightbox" aria-hidden="true">

@@ -56,17 +56,20 @@
       { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.8 }, "-=0.45");
     intro.fromTo(hero.querySelectorAll(".hero__actions .btn"),
       { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.1 }, "-=0.35");
-    gsap.to(hero.querySelector(".hero__media"), {
-      yPercent: 8,
-      ease: "none",
-      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true }
-    });
-    gsap.to(hero.querySelector(".hero__content"), {
-      y: -45,
-      autoAlpha: 0.18,
-      ease: "none",
-      scrollTrigger: { trigger: hero, start: "top top", end: "70% top", scrub: true }
-    });
+    /* Desktop only: on phones the hero text stays fully visible while scrolling. */
+    if (!window.matchMedia("(max-width: 860px)").matches) {
+      gsap.to(hero.querySelector(".hero__media"), {
+        yPercent: 8,
+        ease: "none",
+        scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true }
+      });
+      gsap.to(hero.querySelector(".hero__content"), {
+        y: -45,
+        autoAlpha: 0.18,
+        ease: "none",
+        scrollTrigger: { trigger: hero, start: "top top", end: "70% top", scrub: true }
+      });
+    }
   }
 
   /* Editorial heading reveals. */
