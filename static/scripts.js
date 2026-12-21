@@ -387,9 +387,11 @@
       e.preventDefault();
       if (!ok) {
         note.className = "form__note is-error";
-        note.textContent = "Please fill in all fields: valid email, 10-digit contact number, message up to 60 characters.";
+        note.textContent = "Please fill in all fields: valid email, 10-digit contact number";
         return;
       }
+
+      
       sendForm(form, note, EMAILJS.contactTemplate,
         "Thank you! Your enquiry has been sent successfully.",
         function () {
